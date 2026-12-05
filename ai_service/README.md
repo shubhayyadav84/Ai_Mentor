@@ -6,13 +6,13 @@ For normal local development, use the repository-root npm commands. Direct Pytho
 
 ## 🌐 Live Deployments
 
-| Service | Platform | Live URL |
-| --- | --- | --- |
-| **Student Frontend** | Vercel | https://ai-mentor-two-eta.vercel.app/ |
-| **Admin Frontend** | Vercel | https://ai-mentor-yrre.vercel.app/ |
-| **Student Backend API** | Render | https://ai-mentor-backendd.onrender.com/ |
-| **Admin Backend API** | Render | https://ai-mentor-backend-admin.onrender.com/ |
-| **AI Service** | Render | https://ai-mentor-ai-service-z398.onrender.com/ |
+| Service                 | Platform | Live URL                                        |
+| ----------------------- | -------- | ----------------------------------------------- |
+| **Student Frontend**    | Vercel   | https://ai-mentor-two-eta.vercel.app/           |
+| **Admin Frontend**      | Vercel   | https://ai-mentor-yrre.vercel.app/              |
+| **Student Backend API** | Render   | https://ai-mentor-backendd.onrender.com/        |
+| **Admin Backend API**   | Render   | https://ai-mentor-backend-admin.onrender.com/   |
+| **AI Service**          | Render   | https://ai-mentor-ai-service-z398.onrender.com/ |
 
 ## Technology stack
 
