@@ -5,6 +5,7 @@ import AIVideo from "../models/AIVideo.js";
 dotenv.config();
 
 const AI_SERVICE_URL = process.env.AI_SERVICE_URL;
+const isRedisConfigured = Boolean(process.env.REDIS_HOST);
 const connection = {
   host: process.env.REDIS_HOST || "127.0.0.1",
   port: Number(process.env.REDIS_PORT || 6379),
@@ -45,22 +46,37 @@ const processVideoJob = async (job) => {
   return data;
 };
 
+const markJobFailed = async (aiVideoId, err) => {
+  console.error(`❌ Job ${aiVideoId ?? "unknown"} failed:`, err.message);
+  if (aiVideoId) {
+    try {
+      await AIVideo.update(
+        { status: "failed", error: err.message },
+        { where: { id: aiVideoId } },
+      );
+    } catch (dbErr) {
+      console.error("Failed to update AIVideo status to failed:", dbErr);
+    }
+  }
+};
+
+const createInProcessQueue = () => ({
+  async add(_name, data, opts = {}) {
+    const jobId = opts.jobId ?? data.aiVideoId;
+    queueMicrotask(() => {
+      processVideoJob({ id: jobId, data }).catch((err) => markJobFailed(data.aiVideoId, err));
+    });
+    return { id: jobId };
+  },
+  async close() {},
+});
+
 const ensureVideoWorker = () => {
   if (videoWorker) return videoWorker;
 
   videoWorker = new Worker("video", processVideoJob, { connection });
   videoWorker.on("failed", async (job, err) => {
-    console.error(`❌ Job ${job?.id ?? "unknown"} failed:`, err.message);
-    if (job?.data?.aiVideoId) {
-      try {
-        await AIVideo.update(
-          { status: "failed", error: err.message },
-          { where: { id: job.data.aiVideoId } },
-        );
-      } catch (dbErr) {
-        console.error("Failed to update AIVideo status to failed:", dbErr);
-      }
-    }
+    await markJobFailed(job?.data?.aiVideoId, err);
   });
   return videoWorker;
 };
@@ -73,6 +89,11 @@ export const setVideoQueue = (queue) => {
 
 export const getVideoQueue = () => {
   if (customVideoQueue) return customVideoQueue;
+
+  if (!isRedisConfigured) {
+    videoQueue ??= createInProcessQueue();
+    return videoQueue;
+  }
 
   videoQueue ??= new Queue("video", {
     connection,
