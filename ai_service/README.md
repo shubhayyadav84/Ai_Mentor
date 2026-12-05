@@ -4,6 +4,16 @@ The AI service is a FastAPI application used by AI Mentor to generate lesson scr
 
 For normal local development, use the repository-root npm commands. Direct Python startup is reserved for focused debugging.
 
+## 🌐 Live Deployments
+
+| Service | Platform | Live URL |
+| --- | --- | --- |
+| **Student Frontend** | Vercel | https://ai-mentor-two-eta.vercel.app/ |
+| **Admin Frontend** | Vercel | https://ai-mentor-yrre.vercel.app/ |
+| **Student Backend API** | Render | https://ai-mentor-backendd.onrender.com/ |
+| **Admin Backend API** | Render | https://ai-mentor-backend-admin.onrender.com/ |
+| **AI Service** | Render | https://ai-mentor-ai-service-z398.onrender.com/ |
+
 ## Technology stack
 
 | Layer                         | Technology                           |
